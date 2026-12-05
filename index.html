@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECLIPSE — Таза қазақша Minecraft сервері</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">🌌 ECLIPSE</a>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html" class="active">Басты бет</a>
+                <a href="donate.html">Донат</a>
+                <a href="information.html">Ақпарат</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero бөлімі -->
+        <section class="hero">
+            <div class="container hero-content">
+                <span class="badge">🇰🇿 Таза қазақша Minecraft жобасы</span>
+                <h1><span>ECLIPSE</span> ӘЛЕМІНЕ ҚОШ КЕЛДІҢ!</h1>
+                <p>Анархия, СМП және Ванилл режимдері біріккен бірегей ойын кеңістігі. Достарыңмен бірге ойнап, өз тарихыңды жаз!</p>
+                <div class="hero-buttons">
+                    <a href="#modes" class="btn btn-primary">🎮 Ойнауды бастау</a>
+                    <a href="donate.html" class="btn btn-secondary">💎 Донат алу</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Режимдер мен IP бөлімі -->
+        <section id="modes" class="section">
+            <div class="container">
+                <h2 class="section-title">ОЙЫН РЕЖИМДЕРІ</h2>
+                <p class="section-subtitle">Өзіңе ұнайтын режимді таңдап, серверге қосыл</p>
+
+                <div class="cards-grid">
+                    <!-- Анархия -->
+                    <div class="card mode-card">
+                        <div class="card-icon">🔥</div>
+                        <h3>Анархия</h3>
+                        <p class="mode-desc">Ешқандай шектеусіз еркін әлем. Рейдтер, PvP шайқастар және нағыз бәсеке.</p>
+                        <div class="ip-box">
+                            <div class="ip-row">
+                                <span>Bedrock IP:</span>
+                                <code>Жақында…</code>
+                                <button class="copy-btn" onclick="copyText('Жақында…', this)">Көшіру</button>
+                            </div>
+                            <div class="ip-row">
+                                <span>Port:</span>
+                                <code>Жақында…</code>
+                                <button class="copy-btn" onclick="copyText('Жақында…', this)">Көшіру</button>
+                            </div>
+                            <div class="ip-row">
+                                <span>Java IP:</span>
+                                <code>Жақында…</code>
+                                <button class="copy-btn" onclick="copyText('Жақында…', this)">Көшіру</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- СМП -->
+                    <div class="card mode-card">
+                        <div class="card-icon">🌿</div>
+                        <h3>СМП</h3>
+                        <p class="mode-desc">Достармен бірге қалалар тұрғызып, сауда жасап, бірге дамитын выживание режимі.</p>
+                        <div class="ip-box">
+                            <div class="ip-row">
+                                <span>Bedrock IP:</span>
+                                <code>Жақында…</code>
+                                <button class="copy-btn" onclick="copyText('Жақында…', this)">Көшіру</button>
+                            </div>
+                            <div class="ip-row">
+                                <span>Port:</span>
+                                <code>Жақында…</code>
+                                <button class="copy-btn" onclick="copyText('Жақында…', this)">Көшіру</button>
+                            </div>
+                            <div class="ip-row">
+                                <span>Java IP:</span>
+                                <code>Жақында…</code>
+                                <button class="copy-btn" onclick="copyText('Жақында…', this)">Көшіру</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ванилл -->
+                    <div class="card mode-card">
+                        <div class="card-icon">✨</div>
+                        <h3>Ванилл</h3>
+                        <p class="mode-desc">Артық плагиндерсіз таза, классикалық Minecraft атмосферасы және жылы орта.</p>
+                        <div class="ip-box">
+                            <div class="ip-row">
+                                <span>Bedrock IP:</span>
+                                <code>Жақында…</code>
+                                <button class="copy-btn" onclick="copyText('Жақында…', this)">Көшіру</button>
+                            </div>
+                            <div class="ip-row">
+                                <span>Port:</span>
+                                <code>Жақында…</code>
+                                <button class="copy-btn" onclick="copyText('Жақында…', this)">Көшіру</button>
+                            </div>
+                            <div class="ip-row">
+                                <span>Java IP:</span>
+                                <code>Жақында…</code>
+                                <button class="copy-btn" onclick="copyText('Жақында…', this)">Көшіру</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Әлеуметтік желілер -->
+        <section class="section social-section">
+            <div class="container">
+                <h2 class="section-title">БІЗДІҢ РЕСУРСТАР</h2>
+                <p class="section-subtitle">Арналарға тіркел және барлық жаңалықтар мен ақпаратты бірінші болып біл!</p>
+                <div class="social-grid">
+                    <a href="https://t.me/Eclipse_Kaz" target="_blank" class="social-card tg">
+                        <span>📢</span>
+                        <div>
+                            <h4>Telegram</h4>
+                            <p>@Eclipse_Kaz</p>
+                        </div>
+                    </a>
+                    <a href="https://discord.gg/UzREtRREC" target="_blank" class="social-card ds">
+                        <span>🎮</span>
+                        <div>
+                            <h4>Discord</h4>
+                            <p>Ресми сервер</p>
+                        </div>
+                    </a>
+                    <a href="https://chat.whatsapp.com/Hs28PRqP57kI3ohKtGywZl?s=cl&p=i&iam=2" target="_blank" class="social-card wa">
+                        <span>💬</span>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p>Ойыншылар чаты</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2026 ECLIPSE — Таза қазақша Minecraft сервері. Барлық құқықтар қорғалған.</p>
+            <p class="footer-note">Бұл сайт Mojang Studios компаниясымен байланысты емес.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
