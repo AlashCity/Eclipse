@@ -4,8 +4,88 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Донат — ECLIPSE</title>
-    <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0b0c14;
+            --bg-card: #131524;
+            --bg-card-hover: #1a1d32;
+            --primary: #7c3aed;
+            --primary-hover: #6d28d9;
+            --accent: #38bdf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+        .container { width: 90%; max-width: 1150px; margin: 0 auto; }
+
+        .navbar { background: rgba(11, 12, 20, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; padding: 16px 0; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 900; letter-spacing: 1.5px; background: linear-gradient(90deg, #a855f7, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 28px; }
+        .nav-links a { font-weight: 600; color: var(--text-muted); transition: 0.25s; font-size: 0.95rem; }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-main); }
+        .menu-toggle { display: none; background: none; border: none; color: var(--text-main); font-size: 1.6rem; cursor: pointer; }
+
+        .section { padding: 65px 0; }
+        .page-header { padding: 55px 0 35px; text-align: center; }
+        .pt-0 { padding-top: 0; }
+        .mt-50 { margin-top: 50px; }
+        .section-title { text-align: center; font-size: 2rem; font-weight: 900; margin-bottom: 10px; }
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 30px; }
+        .category-title { font-size: 1.35rem; margin-bottom: 22px; text-align: center; }
+
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 26px; transition: 0.25s; }
+        .card:hover { background: var(--bg-card-hover); border-color: rgba(124, 58, 237, 0.4); }
+
+        .kaspi-banner { max-width: 720px; margin: 0 auto; text-align: center; background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(124, 58, 237, 0.14)); border-color: rgba(239, 68, 68, 0.35); }
+        .kaspi-banner h3 { margin-bottom: 10px; }
+        .kaspi-note { margin-top: 10px; font-size: 0.88rem; color: #fca5a5; }
+
+        .copy-btn { background: var(--primary); color: #fff; border: none; padding: 5px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; margin-left: 6px; }
+
+        .premium-wrapper { max-width: 440px; margin: 0 auto; }
+        .premium-card { border: 1px solid rgba(96, 165, 250, 0.5); background: linear-gradient(180deg, rgba(59, 130, 246, 0.12), var(--bg-card)); text-align: center; }
+        .donate-badge { display: inline-block; background: #2563eb; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 4px 12px; border-radius: 50px; margin-bottom: 12px; }
+        .donate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+        .donate-card { text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
+        .rank-name { font-size: 1.25rem; font-weight: 900; margin-bottom: 8px; }
+        .price { font-size: 2rem; font-weight: 900; margin-bottom: 12px; }
+        .price span { font-size: 1rem; color: var(--text-muted); font-weight: 600; }
+        .rank-info { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px; }
+        .perks { list-style: none; text-align: left; margin: 16px 0 22px; font-size: 0.9rem; color: #cbd5e1; }
+        .perks li { margin-bottom: 8px; }
+
+        .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: 0.25s; border: none; text-align: center; }
+        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 20px rgba(124, 58, 237, 0.35); }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-secondary { background: rgba(255, 255, 255, 0.06); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); }
+        .w-100 { width: 100%; }
+
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(6px); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+        .modal-content { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; width: 100%; max-width: 420px; position: relative; }
+        .close-modal { position: absolute; top: 16px; right: 20px; font-size: 1.6rem; cursor: pointer; color: var(--text-muted); }
+        .modal-rank { margin: 12px 0 16px; color: var(--accent); }
+        .kaspi-box { background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 16px; font-size: 0.86rem; }
+        .kaspi-box p { margin-bottom: 4px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 0.88rem; margin-bottom: 6px; color: var(--text-muted); }
+        .form-group input, .form-group select { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-dark); color: var(--text-main); font-size: 0.95rem; }
+        .modal-hint { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px; }
+
+        footer { border-top: 1px solid var(--border); padding: 30px 0; text-align: center; color: var(--text-muted); font-size: 0.88rem; }
+        .footer-note { font-size: 0.78rem; margin-top: 6px; opacity: 0.7; }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 65px; right: 5%; background: var(--bg-card); border: 1px solid var(--border); padding: 18px 24px; border-radius: 14px; width: 200px; }
+            .nav-links.active { display: flex; }
+        }
+    </style>
 </head>
 <body>
     <header class="navbar">
@@ -28,13 +108,12 @@
 
                 <div class="card kaspi-banner">
                     <h3>💳 Kaspi арқылы төлем тәртібі</h3>
-                    <p>Карта нөмірі: <strong id="kaspiCardNumber">4400 4300 5958 5080</strong> <button class="copy-btn" onclick="copyText('4400430059585080', this)">Көшіру</button></p>
+                    <p>Карта нөмірі: <strong>4400 4300 5958 5080</strong> <button class="copy-btn" onclick="copyText('4400430059585080', this)">Көшіру</button></p>
                     <p class="kaspi-note">⚠️ Аударым жасағанда Kaspi-дегі <strong>хабарлама (сообщение)</strong> бөліміне міндетті түрде <strong>ойындағы нигіңізді және донат/тауар түрін</strong> жазып жіберіңіз!</p>
                 </div>
             </div>
         </section>
 
-        <!-- Премиум донат -->
         <section class="section pt-0">
             <div class="container">
                 <h2 class="category-title">👑 ПРЕМИУМ ДОНАТ</h2>
@@ -53,123 +132,32 @@
                     </div>
                 </div>
 
-                <!-- Негізгі привилегиялар -->
                 <h2 class="category-title mt-50">🔥 НЕГІЗГІ ПРИВИЛЕГИЯЛАР</h2>
                 <div class="donate-grid">
-                    <div class="card donate-card">
-                        <h3 class="rank-name" style="color: #facc15;">◆ HALYQ ◆</h3>
-                        <div class="price">100 <span>тг</span></div>
-                        <p class="rank-info">Бастапқы привилегия және /kit halyq</p>
-                        <button class="btn btn-secondary w-100" onclick="openDonateModal('HALYQ', '100 тг')">Таңдау</button>
-                    </div>
-
-                    <div class="card donate-card">
-                        <h3 class="rank-name" style="color: #fb923c;">◆ JAUYNGER ◆</h3>
-                        <div class="price">150 <span>тг</span></div>
-                        <p class="rank-info">Жауынгер жинағы және қосымша /sethome</p>
-                        <button class="btn btn-secondary w-100" onclick="openDonateModal('JAUYNGER', '150 тг')">Таңдау</button>
-                    </div>
-
-                    <div class="card donate-card">
-                        <h3 class="rank-name" style="color: #f87171;">◆ MERGEN ◆</h3>
-                        <div class="price">200 <span>тг</span></div>
-                        <p class="rank-info">Мерген мүмкіндіктері мен арнайы командалар</p>
-                        <button class="btn btn-secondary w-100" onclick="openDonateModal('MERGEN', '200 тг')">Таңдау</button>
-                    </div>
-
-                    <div class="card donate-card">
-                        <h3 class="rank-name" style="color: #4ade80;">◆ BATYR ◆</h3>
-                        <div class="price">250 <span>тг</span></div>
-                        <p class="rank-info">Батыр жинағы және кеңейтілген приваттар</p>
-                        <button class="btn btn-secondary w-100" onclick="openDonateModal('BATYR', '250 тг')">Таңдау</button>
-                    </div>
-
-                    <div class="card donate-card">
-                        <h3 class="rank-name" style="color: #9ca3af;">◆ QOLBASHY ◆</h3>
-                        <div class="price">300 <span>тг</span></div>
-                        <p class="rank-info">Қолбасшы статусы және клан бонустары</p>
-                        <button class="btn btn-secondary w-100" onclick="openDonateModal('QOLBASHY', '300 тг')">Таңдау</button>
-                    </div>
-
-                    <div class="card donate-card">
-                        <h3 class="rank-name" style="color: #3b82f6;">◆ TORE ◆</h3>
-                        <div class="price">350 <span>тг</span></div>
-                        <p class="rank-info">Төре префиксі және сирек заттар жинағы</p>
-                        <button class="btn btn-secondary w-100" onclick="openDonateModal('TORE', '350 тг')">Таңдау</button>
-                    </div>
-
-                    <div class="card donate-card">
-                        <h3 class="rank-name" style="color: #22d3ee;">◆ QAGAN ◆</h3>
-                        <div class="price">400 <span>тг</span></div>
-                        <p class="rank-info">Қаған мүмкіндіктері мен VIP командалар</p>
-                        <button class="btn btn-secondary w-100" onclick="openDonateModal('QAGAN', '400 тг')">Таңдау</button>
-                    </div>
-
-                    <div class="card donate-card">
-                        <h3 class="rank-name" style="color: #e879f9;">◆ UAZIR ◆</h3>
-                        <div class="price">450 <span>тг</span></div>
-                        <p class="rank-info">Уәзір статусы және кеңейтілген аукцион орны</p>
-                        <button class="btn btn-secondary w-100" onclick="openDonateModal('UAZIR', '450 тг')">Таңдау</button>
-                    </div>
-
-                    <div class="card donate-card">
-                        <h3 class="rank-name" style="color: #d97706;">◆ SULTAN ◆</h3>
-                        <div class="price">500 <span>тг</span></div>
-                        <p class="rank-info">Сұлтан жинағы және ерекше визуал эффектілер</p>
-                        <button class="btn btn-secondary w-100" onclick="openDonateModal('SULTAN', '500 тг')">Таңдау</button>
-                    </div>
-
-                    <div class="card donate-card">
-                        <h3 class="rank-name" style="color: #ef4444;">◆ HAN ◆</h3>
-                        <div class="price">550 <span>тг</span></div>
-                        <p class="rank-info">Хан статусы — негізгі қатардағы ең үздік таңдау</p>
-                        <button class="btn btn-secondary w-100" onclick="openDonateModal('HAN', '550 тг')">Таңдау</button>
-                    </div>
+                    <div class="card donate-card"><h3 class="rank-name" style="color: #facc15;">◆ HALYQ ◆</h3><div class="price">100 <span>тг</span></div><p class="rank-info">Бастапқы привилегия және /kit halyq</p><button class="btn btn-secondary w-100" onclick="openDonateModal('HALYQ', '100 тг')">Таңдау</button></div>
+                    <div class="card donate-card"><h3 class="rank-name" style="color: #fb923c;">◆ JAUYNGER ◆</h3><div class="price">150 <span>тг</span></div><p class="rank-info">Жауынгер жинағы және қосымша /sethome</p><button class="btn btn-secondary w-100" onclick="openDonateModal('JAUYNGER', '150 тг')">Таңдау</button></div>
+                    <div class="card donate-card"><h3 class="rank-name" style="color: #f87171;">◆ MERGEN ◆</h3><div class="price">200 <span>тг</span></div><p class="rank-info">Мерген мүмкіндіктері мен арнайы командалар</p><button class="btn btn-secondary w-100" onclick="openDonateModal('MERGEN', '200 тг')">Таңдау</button></div>
+                    <div class="card donate-card"><h3 class="rank-name" style="color: #4ade80;">◆ BATYR ◆</h3><div class="price">250 <span>тг</span></div><p class="rank-info">Батыр жинағы және кеңейтілген приваттар</p><button class="btn btn-secondary w-100" onclick="openDonateModal('BATYR', '250 тг')">Таңдау</button></div>
+                    <div class="card donate-card"><h3 class="rank-name" style="color: #9ca3af;">◆ QOLBASHY ◆</h3><div class="price">300 <span>тг</span></div><p class="rank-info">Қолбасшы статусы және клан бонустары</p><button class="btn btn-secondary w-100" onclick="openDonateModal('QOLBASHY', '300 тг')">Таңдау</button></div>
+                    <div class="card donate-card"><h3 class="rank-name" style="color: #3b82f6;">◆ TORE ◆</h3><div class="price">350 <span>тг</span></div><p class="rank-info">Төре префиксі және сирек заттар жинағы</p><button class="btn btn-secondary w-100" onclick="openDonateModal('TORE', '350 тг')">Таңдау</button></div>
+                    <div class="card donate-card"><h3 class="rank-name" style="color: #22d3ee;">◆ QAGAN ◆</h3><div class="price">400 <span>тг</span></div><p class="rank-info">Қаған мүмкіндіктері мен VIP командалар</p><button class="btn btn-secondary w-100" onclick="openDonateModal('QAGAN', '400 тг')">Таңдау</button></div>
+                    <div class="card donate-card"><h3 class="rank-name" style="color: #e879f9;">◆ UAZIR ◆</h3><div class="price">450 <span>тг</span></div><p class="rank-info">Уәзір статусы және кеңейтілген аукцион орны</p><button class="btn btn-secondary w-100" onclick="openDonateModal('UAZIR', '450 тг')">Таңдау</button></div>
+                    <div class="card donate-card"><h3 class="rank-name" style="color: #d97706;">◆ SULTAN ◆</h3><div class="price">500 <span>тг</span></div><p class="rank-info">Сұлтан жинағы және ерекше визуал эффектілер</p><button class="btn btn-secondary w-100" onclick="openDonateModal('SULTAN', '500 тг')">Таңдау</button></div>
+                    <div class="card donate-card"><h3 class="rank-name" style="color: #ef4444;">◆ HAN ◆</h3><div class="price">550 <span>тг</span></div><p class="rank-info">Хан статусы — негізгі қатардағы ең үздік таңдау</p><button class="btn btn-secondary w-100" onclick="openDonateModal('HAN', '550 тг')">Таңдау</button></div>
                 </div>
 
-                <!-- Кейстер және қызметтер -->
                 <h2 class="category-title mt-50">🎁 КЕЙСТЕР ЖӘНЕ ҚЫЗМЕТТЕР</h2>
                 <div class="donate-grid">
-                    <div class="card donate-card">
-                        <h3 class="rank-name" style="color: #c084fc;">📦 Донат кейс</h3>
-                        <div class="price">200 <span>тг</span></div>
-                        <p class="rank-info">Кездейсоқ привилегия немесе бағалы жүлде түсу мүмкіндігі</p>
-                        <button class="btn btn-secondary w-100" onclick="openDonateModal('Донат кейс', '200 тг')">Таңдау</button>
-                    </div>
-
-                    <div class="card donate-card">
-                        <h3 class="rank-name" style="color: #38bdf8;">💠 Кристал кейс</h3>
-                        <div class="price">100 <span>тг</span></div>
-                        <p class="rank-info">Кристалдар мен арнайы ойын валютасы/заттары</p>
-                        <button class="btn btn-secondary w-100" onclick="openDonateModal('Кристал кейс', '100 тг')">Таңдау</button>
-                    </div>
-
-                    <div class="card donate-card">
-                        <h3 class="rank-name" style="color: #34d399;">⛏️ Ресурс кейс</h3>
-                        <div class="price">150 <span>тг</span></div>
-                        <p class="rank-info">База салу мен дамуға қажетті ресурстар жинағы</p>
-                        <button class="btn btn-secondary w-100" onclick="openDonateModal('Ресурс кейс', '150 тг')">Таңдау</button>
-                    </div>
-
-                    <div class="card donate-card">
-                        <h3 class="rank-name" style="color: #f87171;">🔓 Разбан</h3>
-                        <div class="price">200 <span>тг</span></div>
-                        <p class="rank-info">Аккаунттағы бұғатты алып тастау</p>
-                        <button class="btn btn-secondary w-100" onclick="openDonateModal('Разбан', '200 тг')">Таңдау</button>
-                    </div>
-
-                    <div class="card donate-card">
-                        <h3 class="rank-name" style="color: #fbbf24;">🔇 Размут</h3>
-                        <div class="price">150 <span>тг</span></div>
-                        <p class="rank-info">Чаттағы мутты (үнсіздік шектеуін) алып тастау</p>
-                        <button class="btn btn-secondary w-100" onclick="openDonateModal('Размут', '150 тг')">Таңдау</button>
-                    </div>
+                    <div class="card donate-card"><h3 class="rank-name" style="color: #c084fc;">📦 Донат кейс</h3><div class="price">200 <span>тг</span></div><p class="rank-info">Кездейсоқ привилегия немесе бағалы жүлде түсу мүмкіндігі</p><button class="btn btn-secondary w-100" onclick="openDonateModal('Донат кейс', '200 тг')">Таңдау</button></div>
+                    <div class="card donate-card"><h3 class="rank-name" style="color: #38bdf8;">💠 Кристал кейс</h3><div class="price">100 <span>тг</span></div><p class="rank-info">Кристалдар мен арнайы ойын валютасы/заттары</p><button class="btn btn-secondary w-100" onclick="openDonateModal('Кристал кейс', '100 тг')">Таңдау</button></div>
+                    <div class="card donate-card"><h3 class="rank-name" style="color: #34d399;">⛏️ Ресурс кейс</h3><div class="price">150 <span>тг</span></div><p class="rank-info">База салу мен дамуға қажетті ресурстар жинағы</p><button class="btn btn-secondary w-100" onclick="openDonateModal('Ресурс кейс', '150 тг')">Таңдау</button></div>
+                    <div class="card donate-card"><h3 class="rank-name" style="color: #f87171;">🔓 Разбан</h3><div class="price">200 <span>тг</span></div><p class="rank-info">Аккаунттағы бұғатты алып тастау</p><button class="btn btn-secondary w-100" onclick="openDonateModal('Разбан', '200 тг')">Таңдау</button></div>
+                    <div class="card donate-card"><h3 class="rank-name" style="color: #fbbf24;">🔇 Размут</h3><div class="price">150 <span>тг</span></div><p class="rank-info">Чаттағы мутты (үнсіздік шектеуін) алып тастау</p><button class="btn btn-secondary w-100" onclick="openDonateModal('Размут', '150 тг')">Таңдау</button></div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Донат сатып алу модалды терезесі -->
     <div class="modal" id="donateModal">
         <div class="modal-content">
             <span class="close-modal" onclick="closeDonateModal()">&times;</span>
@@ -180,7 +168,7 @@
                 <p>Kaspi карта: <strong>4400 4300 5958 5080</strong></p>
                 <p>Хабарламаға жазыңыз: <strong id="kaspiMessagePreview">Ник + HALYQ</strong></p>
             </div>
-            
+
             <div class="form-group">
                 <label for="nickname">Ойындағы никнейміңіз:</label>
                 <input type="text" id="nickname" placeholder="Мысалы: Steve_KZ">
@@ -203,7 +191,7 @@
     </div>
 
     <footer>
-        <div class="container footer-content">
+        <div class="container">
             <p>© 2026 ECLIPSE — Таза қазақша Minecraft сервері. Барлық құқықтар қорғалған.</p>
             <p class="footer-note">Бұл сайт Mojang Studios компаниясымен байланысты емес.</p>
         </div>
